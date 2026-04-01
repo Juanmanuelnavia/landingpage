@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOXVERDE — Donde el futuro crece</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #00ff6a;
+    --verde-oscuro: #00c44e;
+    --verde-dim: #006628;
+    --negro: #080a07;
+    --negro-2: #0e1209;
+    --negro-3: #141a0f;
+    --gris: #2a3326;
+    --texto-dim: #4a6040;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--negro);
+    color: #e8ffe0;
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    border-bottom: 1px solid #00ff6a18;
+    backdrop-filter: blur(12px);
+    background: #080a07cc;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+    color: var(--verde);
+    text-shadow: 0 0 40px #00ff6a55;
+  }
+
+  .logo span { color: #e8ffe0; }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    color: var(--texto-dim);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--verde); }
+
+  .nav-cta {
+    border: 1px solid var(--verde);
+    padding: 0.5rem 1.5rem;
+    color: var(--verde) !important;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--verde) !important;
+    color: var(--negro) !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #00ff6a10 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(#00ff6a08 1px, transparent 1px),
+      linear-gradient(90deg, #00ff6a08 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 60% 40%, black, transparent);
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--verde);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 9vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: #e8ffe0;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--verde);
+    display: block;
+    text-shadow: 0 0 80px #00ff6a33;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #7aaa70;
+    max-width: 400px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-buttons { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    background: var(--verde);
+    color: var(--negro);
+    padding: 1rem 2.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-weight: 400;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px #00ff6a30;
+  }
+
+  .btn-ghost {
+    color: #7aaa70;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--verde); }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hexagon-container {
+    position: relative;
+    width: 420px;
+    height: 420px;
+  }
+
+  .hex-ring {
+    position: absolute;
+    border: 1px solid #00ff6a15;
+    border-radius: 50%;
+    animation: rotate-slow linear infinite;
+  }
+
+  .hex-ring:nth-child(1) { inset: 0; animation-duration: 30s; }
+  .hex-ring:nth-child(2) { inset: 40px; animation-duration: 20s; animation-direction: reverse; border-color: #00ff6a25; }
+  .hex-ring:nth-child(3) { inset: 80px; animation-duration: 15s; border-color: #00ff6a35; }
+
+  .hex-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--verde);
+    border-radius: 50%;
+    top: -3px;
+    left: 50%;
+    margin-left: -3px;
+    box-shadow: 0 0 10px var(--verde);
+  }
+
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hex-center {
+    position: absolute;
+    inset: 120px;
+    background: var(--negro-3);
+    border: 1px solid #00ff6a30;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hex-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--verde);
+    line-height: 1;
+    text-shadow: 0 0 40px #00ff6a66;
+  }
+
+  .hex-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    color: var(--texto-dim);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .pulse-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--verde);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid var(--verde);
+    animation: pulse-ring 2s ease-in-out infinite;
+  }
+
+  .pd1 { top: 30px; right: 60px; animation-delay: 0s; }
+  .pd2 { bottom: 60px; left: 30px; animation-delay: 0.7s; }
+  .pd3 { top: 50%; right: 10px; animation-delay: 1.4s; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.8); }
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--verde);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker-scroll 25s linear infinite;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--negro);
+    font-weight: 400;
+  }
+
+  .ticker-sep { margin: 0 2rem; opacity: 0.4; }
+
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* STATS */
+  .stats-section {
+    padding: 6rem 3rem;
+    border-top: 1px solid #00ff6a0a;
+    border-bottom: 1px solid #00ff6a0a;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #00ff6a10;
+    border: 1px solid #00ff6a10;
+  }
+
+  .stat-item {
+    background: var(--negro);
+    padding: 3rem 2rem;
+    transition: background 0.3s;
+  }
+
+  .stat-item:hover { background: var(--negro-3); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--verde);
+    line-height: 1;
+    text-shadow: 0 0 40px #00ff6a22;
+  }
+
+  .stat-unit {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--verde-dim);
+  }
+
+  .stat-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--texto-dim);
+    margin-top: 0.75rem;
+  }
+
+  /* FEATURES */
+  .features-section {
+    padding: 8rem 3rem;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    color: #e8ffe0;
+    line-height: 1;
+  }
+
+  .section-title span { color: var(--verde); }
+
+  .section-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--texto-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #00ff6a08;
+  }
+
+  .feature-card {
+    background: var(--negro);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--verde);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .feature-card:hover { background: #0d120a; }
+  .feature-card:hover::before { transform: scaleX(1); }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #00ff6a25;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    color: var(--verde);
+  }
+
+  .feature-num {
+    position: absolute;
+    top: 2.5rem;
+    right: 2.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--texto-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .feature-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: #e8ffe0;
+    margin-bottom: 1rem;
+  }
+
+  .feature-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #5a7a55;
+    font-weight: 300;
+  }
+
+  /* MARQUEE SECTION */
+  .marquee-section {
+    padding: 5rem 0;
+    overflow: hidden;
+    border-top: 1px solid #00ff6a08;
+    border-bottom: 1px solid #00ff6a08;
+    background: var(--negro-2);
+  }
+
+  .marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    letter-spacing: 0.05em;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-text .outlined {
+    -webkit-text-stroke: 1px #00ff6a30;
+    color: transparent;
+    margin-right: 1rem;
+  }
+
+  .marquee-text .filled {
+    color: var(--verde);
+    opacity: 0.15;
+    margin-right: 1rem;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 10rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 400px;
+    background: radial-gradient(ellipse, #00ff6a08 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--verde);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.95;
+    margin-bottom: 2rem;
+    color: #e8ffe0;
+  }
+
+  .cta-title em {
+    font-style: normal;
+    color: var(--verde);
+    text-shadow: 0 0 80px #00ff6a33;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: #5a7a55;
+    max-width: 480px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .cta-input-group {
+    display: flex;
+    gap: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    border: 1px solid #00ff6a30;
+  }
+
+  .cta-input {
+    flex: 1;
+    background: var(--negro-3);
+    border: none;
+    padding: 1rem 1.5rem;
+    color: #e8ffe0;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    outline: none;
+    letter-spacing: 0.05em;
+  }
+
+  .cta-input::placeholder { color: var(--texto-dim); }
+
+  .cta-submit {
+    background: var(--verde);
+    color: var(--negro);
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    font-weight: 400;
+  }
+
+  .cta-submit:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid #00ff6a10;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    color: var(--verde);
+    opacity: 0.6;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--texto-dim);
+    margin-top: 0.3rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--texto-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--verde); }
+
+  /* ANIMATIONS ON LOAD */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fade-up 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+
+  .hero-visual {
+    animation: fade-up 1s ease 0.3s forwards;
+    opacity: 0;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    footer { grid-template-columns: 1fr; }
+    .cta-input-group { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">NOX<span>VERDE</span></div>
+  <ul>
+    <li><a href="#">Sistema</a></li>
+    <li><a href="#">Producto</a></li>
+    <li><a href="#">Datos</a></li>
+    <li><a href="#" class="nav-cta">Acceder</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Plataforma de Siguiente Generación</div>
+    <h1>DONDE EL<br><em>FUTURO</em><br>CRECE</h1>
+    <p>Tecnología de borde diseñada para los que construyen lo que viene. Rendimiento sin concesiones, estética sin piedad.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-primary">Iniciar ahora</a>
+      <a href="#" class="btn-ghost">Ver demo →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hexagon-container">
+      <div class="hex-ring"><div class="hex-dot"></div></div>
+      <div class="hex-ring"><div class="hex-dot"></div></div>
+      <div class="hex-ring"><div class="hex-dot"></div></div>
+
+      <div class="pulse-dot pd1"></div>
+      <div class="pulse-dot pd2"></div>
+      <div class="pulse-dot pd3"></div>
+
+      <div class="hex-center">
+        <div class="hex-number">∞</div>
+        <div class="hex-label">capacidad</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    RENDIMIENTO EXTREMO <span class="ticker-sep">✦</span> LATENCIA CERO <span class="ticker-sep">✦</span> ESCALABILIDAD TOTAL <span class="ticker-sep">✦</span> DISEÑO RADICAL <span class="ticker-sep">✦</span> FUTURO AHORA <span class="ticker-sep">✦</span> RENDIMIENTO EXTREMO <span class="ticker-sep">✦</span> LATENCIA CERO <span class="ticker-sep">✦</span> ESCALABILIDAD TOTAL <span class="ticker-sep">✦</span> DISEÑO RADICAL <span class="ticker-sep">✦</span> FUTURO AHORA <span class="ticker-sep">✦</span>
+  </div>
+</div>
+
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">99<span class="stat-unit">.9%</span></div>
+      <div class="stat-desc">Disponibilidad garantizada</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0.4<span class="stat-unit">ms</span></div>
+      <div class="stat-desc">Latencia promedio global</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12<span class="stat-unit">k+</span></div>
+      <div class="stat-desc">Equipos activos este mes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-desc">Escala sin límites teóricos</div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">— Capacidades</div>
+      <div class="section-title">CONSTRUIDO<br>PARA <span>GANAR</span></div>
+    </div>
+    <div class="section-count">03 módulos clave</div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-num">01</div>
+      <div class="feature-icon">⬡</div>
+      <div class="feature-title">Motor de Borde</div>
+      <p class="feature-desc">Procesamiento distribuido en nodos de borde globales. Tu lógica corre donde viven tus usuarios, sin latencia de ida y vuelta.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">02</div>
+      <div class="feature-icon">◈</div>
+      <div class="feature-title">Datos en Tiempo Real</div>
+      <p class="feature-desc">Streams de datos con sincronización sub-milisegundo. Dashboards vivos, métricas que respiran, decisiones sin espera.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">03</div>
+      <div class="feature-icon">⌬</div>
+      <div class="feature-title">Seguridad de Cristal</div>
+      <p class="feature-desc">Encriptación de extremo a extremo con auditoría inmutable. Zero-knowledge por defecto. Tu data es solo tuya.</p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-text">
+    <span class="filled">NOXVERDE </span>
+    <span class="outlined">NOXVERDE </span>
+    <span class="filled">NOXVERDE </span>
+    <span class="outlined">NOXVERDE </span>
+    <span class="filled">NOXVERDE </span>
+    <span class="outlined">NOXVERDE </span>
+    <span class="filled">NOXVERDE </span>
+    <span class="outlined">NOXVERDE </span>
+  </div>
+</div>
+
+<section class="cta-section">
+  <span class="cta-tag">— Únete al movimiento</span>
+  <div class="cta-title">EMPIEZA A<br><em>CONSTRUIR</em><br>HOY</div>
+  <p class="cta-sub">Sin tarjeta de crédito. Sin burocracia. Solo tú, tus ideas y una plataforma que no te pone límites.</p>
+  <div class="cta-input-group">
+    <input class="cta-input" type="email" placeholder="tu@email.com">
+    <button class="cta-submit">Comenzar gratis</button>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">NOXVERDE</div>
+    <div class="footer-copy">© 2026 — Todos los derechos reservados</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">Privacidad</a>
+    <a href="#">Términos</a>
+    <a href="#">Contacto</a>
+    <a href="#">Status</a>
+  </div>
+</footer>
+
+</body>
+</html>
